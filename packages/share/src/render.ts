@@ -127,7 +127,7 @@ export function buildShareHtml(opts: ShareOptions = {}): string {
       const dataCopy = b.copyPayload ? ` data-copy="${escapeAttr(b.copyPayload)}"` : '';
       const dataText = b.textPayload ? ` data-text="${escapeAttr(b.textPayload)}"` : '';
       const visClass = `${b.hideDesktop ? ' hide-desktop' : ''}${b.hideMobile ? ' hide-mobile' : ''}`;
-      return `<button type="button" class="oksigenia-btn o-${b.id}${visClass}" style="--oks-brand:${b.bgColor}" data-type="${b.type}"${dataLink}${dataCopy}${dataText} aria-label="${escapeAttr(b.ariaLabel)}">${b.svg}<span class="oksigenia-sr-only" aria-live="polite"></span></button>`;
+      return `<button type="button" class="oksigenia-btn o-${b.id}${visClass}" data-type="${b.type}"${dataLink}${dataCopy}${dataText} aria-label="${escapeAttr(b.ariaLabel)}">${b.svg}<span class="oksigenia-sr-only" aria-live="polite"></span></button>`;
     })
     .join('');
 
@@ -152,6 +152,14 @@ export function bindShareEvents(root: ParentNode, opts: ShareOptions = {}): () =
   const locale = opts.locale ?? (typeof navigator !== 'undefined' ? navigator.language : 'en');
   const t = getTranslation(locale);
   const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('.oksigenia-btn'));
+  // The brand colour also comes from the stylesheet; set through the CSSOM it
+  // still reaches pages that load an older styles.css, and a strict style-src
+  // does not apply to it, as it would to a style attribute.
+  for (const b of buttons) {
+    const id = Array.from(b.classList).find((c) => c.startsWith('o-'))?.slice(2) as NetworkId | undefined;
+    const color = id ? NETWORKS[id]?.color : undefined;
+    if (color) b.style.setProperty('--oks-brand', color);
+  }
   const handler = (e: Event) => {
     e.preventDefault();
     const btn = e.currentTarget as HTMLButtonElement;

@@ -1,6 +1,6 @@
-// CSS del panel de botones. Se inyecta inline en el Shadow DOM
-// (cuando se usa el web component) o se importa como `dist/styles.css`
-// si se usa el helper imperativo en light DOM.
+// CSS of the button panel. The web component adopts it in its shadow root
+// (a <style> only in browsers without constructable stylesheets); with the
+// light-DOM helper it is imported as `dist/styles.css`.
 
 export const SHARE_CSS = `
 :host { display: block; }
@@ -72,12 +72,25 @@ export const SHARE_CSS = `
   white-space: nowrap;
   border: 0;
 }
+/* Brand colour of each network, kept in step with networks.ts (a test checks
+   it). As rules rather than a style attribute, so a host with style-src 'self'
+   keeps them. */
+.oksigenia-btn.o-x  { --oks-brand: #000000; }
+.oksigenia-btn.o-bs { --oks-brand: #0285FF; }
+.oksigenia-btn.o-th { --oks-brand: #000000; }
+.oksigenia-btn.o-ma { --oks-brand: #6364FF; }
+.oksigenia-btn.o-wa { --oks-brand: #25D366; }
+.oksigenia-btn.o-tg { --oks-brand: #0088cc; }
+.oksigenia-btn.o-li { --oks-brand: #0077b5; }
+.oksigenia-btn.o-rd { --oks-brand: #FF4500; }
+.oksigenia-btn.o-no { --oks-brand: #8e44ad; }
+.oksigenia-btn.o-em { --oks-brand: #666666; }
 .o-no.copied { background: #00a884 !important; }
 .o-no.copied svg { fill: #fff !important; }
 
 /* --- Icon themes (opt-in via theme="…"; default is solid) ---------------
    Same inline glyphs, different treatment. The brand colour arrives as the
-   --oks-brand custom property set inline on each button. solid is the base
+   --oks-brand custom property of each button. solid is the base
    rules above; the packs below only override how that colour is applied. */
 
 /* mono: neutral chip, glyph in the site's own text colour; brand on hover. */

@@ -126,6 +126,16 @@ const t = getTranslation('es-PY');
 // t.share === 'COMPARTIR'
 ```
 
+## Content Security Policy
+
+The buttons work under a strict policy, with no hashes and no `'unsafe-inline'`:
+
+```
+Content-Security-Policy: script-src 'self'; style-src 'self'
+```
+
+The web component adopts its CSS as a constructable stylesheet, and the markup carries no style attribute. Browsers without constructable stylesheets (Safari before 16.4) fall back to a `<style>` element, which such a policy blocks. With the light-DOM helper, serve `styles.css` from your own origin.
+
 ## External services touched
 
 The buttons redirect the user (and only on explicit click) to:

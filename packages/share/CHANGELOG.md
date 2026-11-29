@@ -1,5 +1,11 @@
 # @oksigenia/share
 
+## 0.5.0
+
+### Minor Changes
+
+- **Runs under `style-src 'self'`.** The web component's CSS is now a constructable stylesheet (`adoptedStyleSheets`), shared by every `<oksigenia-share>` in the document, which the host's `style-src` doesn't govern. The buttons no longer carry a `style` attribute: each network's brand colour is a rule in the stylesheet (`styles.css` too), and `bindShareEvents` also sets it through the CSSOM, so pages that still serve an older `styles.css` keep their colours. Browsers without constructable stylesheets (Safari before 16.4) get the same CSS in a `<style>` element, as before. No change to attributes, options or markup classes.
+
 ## 0.4.0
 
 ### Minor Changes

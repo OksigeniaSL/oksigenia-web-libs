@@ -1,10 +1,33 @@
-// Web component <oksigenia-share>. Importar este módulo registra el
-// custom element. Usa Shadow DOM para encapsular CSS — funciona sin
-// que el host site cargue ningún stylesheet.
+// Web component <oksigenia-share>. Importing this module registers the
+// custom element. Its CSS lives in the shadow root, so the host page loads no
+// stylesheet. It is a constructable stylesheet, which the host's style-src does
+// not govern, so it runs under style-src 'self'; browsers without them (Safari
+// before 16.4) get the same CSS in a <style>.
 
 import { buildShareHtml, bindShareEvents, type ShareTheme } from './render.js';
 import { SHARE_CSS } from './styles.js';
 import { ALL_NETWORKS, type NetworkId } from './networks.js';
+
+// One sheet per document, shared by every <oksigenia-share> in it. A sheet only
+// works in the document it was constructed for, hence the document's own
+// constructor. null: no constructable stylesheets there.
+const SHEETS = new WeakMap<Document, CSSStyleSheet | null>();
+
+function shareSheet(doc: Document): CSSStyleSheet | null {
+  if (SHEETS.has(doc)) return SHEETS.get(doc) ?? null;
+  let sheet: CSSStyleSheet | null = null;
+  const Sheet = (doc.defaultView as (Window & typeof globalThis) | null)?.CSSStyleSheet;
+  if (Sheet && 'adoptedStyleSheets' in doc && 'replaceSync' in Sheet.prototype) {
+    try {
+      sheet = new Sheet();
+      sheet.replaceSync(SHARE_CSS);
+    } catch {
+      sheet = null;
+    }
+  }
+  SHEETS.set(doc, sheet);
+  return sheet;
+}
 
 const OBSERVED = [
   'url',
@@ -68,7 +91,9 @@ export class OksigeniaShareElement extends HTMLElement {
       // Unknown values fall back to 'solid' inside buildShareHtml.
       theme: (this.getAttribute('theme') as ShareTheme | null) ?? undefined,
     });
-    shadow.innerHTML = `<style>${SHARE_CSS}</style>${html}`;
+    const sheet = shareSheet(this.ownerDocument);
+    shadow.innerHTML = sheet ? html : `<style>${SHARE_CSS}</style>${html}`;
+    if (sheet && !shadow.adoptedStyleSheets.includes(sheet)) shadow.adoptedStyleSheets = [sheet];
     this._dispose = bindShareEvents(shadow, {
       locale: this.getAttribute('locale') ?? undefined,
     });

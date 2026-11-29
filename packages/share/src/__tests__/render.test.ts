@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { buildShareHtml, bindShareEvents } from '../render.js';
 import { mountShare } from '../index.js';
+import { ALL_NETWORKS, NETWORKS } from '../networks.js';
+import { SHARE_CSS } from '../styles.js';
 
 describe('buildShareHtml', () => {
   it('renders the 10 default networks', () => {
@@ -79,12 +81,27 @@ describe('buildShareHtml', () => {
     expect(html).toContain('aria-label="Emoasãi X (Twitter)-pe"');
   });
 
-  it('defaults to the solid theme and exposes the brand colour as --oks-brand', () => {
-    const html = buildShareHtml({ title: 'X', url: 'https://x.test', networks: ['x'] });
+  it('defaults to the solid theme and carries no style attribute', () => {
+    const html = buildShareHtml({ title: 'X', url: 'https://x.test' });
     expect(html).toContain('oksigenia-panel oks-theme-solid');
-    // brand colour now rides a CSS custom property, not a hardcoded background
-    expect(html).toContain('style="--oks-brand:');
-    expect(html).not.toContain('style="background:');
+    // A strict style-src blocks style attributes: the brand colour is in the CSS.
+    expect(html).not.toMatch(/\sstyle=/);
+  });
+
+  it('has the brand colour of every network in the stylesheet', () => {
+    for (const id of ALL_NETWORKS) {
+      expect(SHARE_CSS).toMatch(new RegExp(`\\.oksigenia-btn\\.o-${id}\\s+\\{ --oks-brand: ${NETWORKS[id].color}; \\}`));
+    }
+  });
+
+  it('sets --oks-brand through the CSSOM when binding, for older styles.css', () => {
+    const root = document.createElement('div');
+    root.innerHTML = buildShareHtml({ title: 'X', url: 'https://x.test', networks: ['bs', 'wa'] });
+    const dispose = bindShareEvents(root);
+    const [bs, wa] = Array.from(root.querySelectorAll<HTMLElement>('.oksigenia-btn'));
+    expect(bs!.style.getPropertyValue('--oks-brand')).toBe(NETWORKS.bs.color);
+    expect(wa!.style.getPropertyValue('--oks-brand')).toBe(NETWORKS.wa.color);
+    dispose();
   });
 
   it('applies the requested theme class to the panel', () => {
