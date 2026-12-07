@@ -17,12 +17,10 @@ export const SHARE_CSS = `
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 .oksigenia-label {
-  font-weight: 800;
-  font-size: 11px;
+  font-weight: 600;
+  font-size: 14px;
   margin-right: 12px;
-  text-transform: uppercase;
   color: currentColor;
-  letter-spacing: 1.5px;
 }
 .oksigenia-btn {
   display: inline-flex;

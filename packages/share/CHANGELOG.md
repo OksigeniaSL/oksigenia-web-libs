@@ -1,5 +1,11 @@
 # @oksigenia/share
 
+## 0.5.1
+
+### Patch Changes
+
+- The optional label beside the buttons is now set in the page's own case, at 14px and weight 600, instead of small spaced capitals. No change to attributes, options or markup classes.
+
 ## 0.5.0
 
 ### Minor Changes
