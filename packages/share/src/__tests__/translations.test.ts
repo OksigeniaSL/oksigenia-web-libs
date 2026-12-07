@@ -4,18 +4,18 @@ import { getTranslation, supportedLocales } from '../translations.js';
 describe('getTranslation', () => {
   it('returns English by default for unknown locale', () => {
     const t = getTranslation('xx');
-    expect(t.share).toBe('SHARE');
+    expect(t.share).toBe('Share');
   });
 
   it('resolves base from regional locale (es-PY → es)', () => {
     const t = getTranslation('es-PY');
-    expect(t.share).toBe('COMPARTIR');
+    expect(t.share).toBe('Compartir');
     expect(t.by).toBe('por');
   });
 
   it('returns Guaraní strings', () => {
     const t = getTranslation('gn');
-    expect(t.share).toBe('MOASÃI');
+    expect(t.share).toBe('Moasãi');
   });
 
   it('shareOn template interpolates network name', () => {
@@ -25,7 +25,7 @@ describe('getTranslation', () => {
 
   it('handles underscore form (pt_BR → pt)', () => {
     const t = getTranslation('pt_BR');
-    expect(t.share).toBe('PARTILHAR');
+    expect(t.share).toBe('Partilhar');
   });
 });
 

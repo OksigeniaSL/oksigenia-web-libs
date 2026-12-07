@@ -4,7 +4,7 @@
 export type LocaleCode = 'en' | 'es' | 'it' | 'nl' | 'de' | 'pt' | 'gn' | 'sv';
 
 export interface Translation {
-  /** Label "SHARE" en caps. */
+  /** Label beside the buttons ("Share"), in sentence case. */
   share: string;
   /** Conector "by" usado en el tweet "{title} by @user". */
   by: string;
@@ -37,7 +37,7 @@ export interface Translation {
 
 const DICT: Readonly<Record<LocaleCode, Translation>> = {
   en: {
-    share: 'SHARE', by: 'by',
+    share: 'Share', by: 'by',
     shareOn: (n) => `Share on ${n}`,
     shareEmail: 'Share by email',
     copyLink: 'Copy link to clipboard',
@@ -52,7 +52,7 @@ const DICT: Readonly<Record<LocaleCode, Translation>> = {
     maError: 'Please enter a valid instance, like mastodon.social',
   },
   es: {
-    share: 'COMPARTIR', by: 'por',
+    share: 'Compartir', by: 'por',
     shareOn: (n) => `Compartir en ${n}`,
     shareEmail: 'Compartir por email',
     copyLink: 'Copiar enlace al portapapeles',
@@ -67,7 +67,7 @@ const DICT: Readonly<Record<LocaleCode, Translation>> = {
     maError: 'Introduce una instancia válida, como mastodon.social',
   },
   it: {
-    share: 'CONDIVIDI', by: 'da',
+    share: 'Condividi', by: 'da',
     shareOn: (n) => `Condividi su ${n}`,
     shareEmail: 'Condividi via email',
     copyLink: 'Copia il link negli appunti',
@@ -82,7 +82,7 @@ const DICT: Readonly<Record<LocaleCode, Translation>> = {
     maError: 'Inserisci una istanza valida, come mastodon.social',
   },
   nl: {
-    share: 'DELEN', by: 'door',
+    share: 'Delen', by: 'door',
     shareOn: (n) => `Deel op ${n}`,
     shareEmail: 'Per e-mail delen',
     copyLink: 'Link kopiëren naar klembord',
@@ -97,7 +97,7 @@ const DICT: Readonly<Record<LocaleCode, Translation>> = {
     maError: 'Voer een geldige server in, zoals mastodon.social',
   },
   de: {
-    share: 'TEILEN', by: 'von',
+    share: 'Teilen', by: 'von',
     shareOn: (n) => `Auf ${n} teilen`,
     shareEmail: 'Per E-Mail teilen',
     copyLink: 'Link in die Zwischenablage kopieren',
@@ -112,7 +112,7 @@ const DICT: Readonly<Record<LocaleCode, Translation>> = {
     maError: 'Bitte gib eine gültige Instanz ein, wie mastodon.social',
   },
   pt: {
-    share: 'PARTILHAR', by: 'por',
+    share: 'Partilhar', by: 'por',
     shareOn: (n) => `Partilhar no ${n}`,
     shareEmail: 'Partilhar por email',
     copyLink: 'Copiar ligação para a área de transferência',
@@ -127,7 +127,7 @@ const DICT: Readonly<Record<LocaleCode, Translation>> = {
     maError: 'Indica uma instância válida, como mastodon.social',
   },
   gn: {
-    share: 'MOASÃI', by: 'por',
+    share: 'Moasãi', by: 'por',
     shareOn: (n) => `Emoasãi ${n}-pe`,
     shareEmail: 'Emoasãi email rupive',
     copyLink: 'Ekopia link portapapeles-pe',
@@ -142,7 +142,7 @@ const DICT: Readonly<Record<LocaleCode, Translation>> = {
     maError: 'Emoinge peteĩ instancia oĩporãva, mastodon.social-icha',
   },
   sv: {
-    share: 'DELA', by: 'av',
+    share: 'Dela', by: 'av',
     shareOn: (n) => `Dela på ${n}`,
     shareEmail: 'Dela via e-post',
     copyLink: 'Kopiera länk till urklipp',

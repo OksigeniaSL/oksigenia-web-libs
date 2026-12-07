@@ -1,5 +1,11 @@
 # @oksigenia/share
 
+## 0.5.2
+
+### Patch Changes
+
+- The label's text is written in sentence case in every locale («Share», «Compartir», «Teilen»…) instead of capitals, so it no longer reads as capitals, nor does the group's `aria-label`.
+
 ## 0.5.1
 
 ### Patch Changes

@@ -58,7 +58,7 @@ Attributes:
 | `networks` | all 10 | Space- or comma-separated subset, in display order. |
 | `x-handle` | – | Without `@`; produces `"title by @handle"` on X. |
 | `nostr-hashtag` | `oksigenia` | Appended to the copied Nostr payload. |
-| `no-label` | – | Boolean; if present, hides the `SHARE` text. |
+| `no-label` | – | Boolean; if present, hides the «Share» text. |
 | `theme` | `solid` | Icon pack: `solid`, `mono`, `outline` or `bare`. |
 
 CSS is encapsulated in the shadow DOM — no global stylesheet to load.
@@ -123,7 +123,7 @@ const link = buildShareLink({
 });
 
 const t = getTranslation('es-PY');
-// t.share === 'COMPARTIR'
+// t.share === 'Compartir'
 ```
 
 ## Content Security Policy
